@@ -72,7 +72,7 @@ jobs:
         run: dotnet build Tensile.slnx -c Release --no-restore
 
       - name: Test
-        run: dotnet test Tensile.slnx -c Release --no-build --output Normal
+        run: dotnet test --solution Tensile.slnx -c Release --no-build --output Normal
 
       - name: Pack, inspect, install and run
         # The same check CI runs on every push, on the exact package that is

@@ -142,6 +142,10 @@ public static partial class MatrixOperations
         ArgumentNullException.ThrowIfNull(a);
 
         var result = a.Transpose();
+
+        // An int.MaxValue x 0 matrix transposes to two billion empty columns.
+        if (result.IsEmpty) return result;
+
         for (int j = 0; j < result.Columns; j++)
         {
             Span<Complex> column = result.Column(j);

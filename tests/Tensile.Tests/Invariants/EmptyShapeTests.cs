@@ -47,6 +47,8 @@ public class EmptyShapeTests
         wide.AddScaledInPlace(2.0, wide);
         wide.ScaleInPlace(2.0);
         _ = wide.Transpose();
+        _ = tall.Adjoint();
+        _ = new Matrix<System.Numerics.Complex>(Huge, 0).Adjoint();   // transposes to 0 x Huge
         wide.TransposeInto(tall.View);
         tall.TransposeInto(wide.View);
 

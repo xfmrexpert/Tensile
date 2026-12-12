@@ -1307,9 +1307,17 @@ Note the `--solution` flag. Since the test packages moved to
 Microsoft.Testing.Platform, `dotnet test Tensile.slnx` is rejected with
 "Specifying a solution for 'dotnet test' should be via '--solution'" — the
 positional form that used to work is gone, as is the positional project form.
-Bare `dotnet test` from the repository root still works. CI passes because its
-invocation already carries MTP-style options; this is a trap for a human at a
-terminal, not for the pipeline.
+Bare `dotnet test` from the repository root still works.
+
+Whether the positional form is rejected depends on the SDK band, which is
+what makes it a trap. The 10.0.1xx SDK (10.0.116 here) rejects it with exit
+code 1; the 10.0.4xx SDK on the GitHub runners (10.0.403) accepts it and runs
+the suite. CI ran the positional form, green, for as long as the runner image
+carried a new enough SDK, and an earlier revision of this note credited that
+to "MTP-style options" in the invocation, which was wrong. `setup-dotnet` with
+`10.0.x` takes whatever the image has, so both workflows now pass
+`--solution`, which every band accepts, and CI runs exactly the command the
+release workflow does.
 
 To fuzz locally: `apt install afl++`, `dotnet tool install -g SharpFuzz.CommandLine`,
 publish `tests/Tensile.Fuzz` twice (one copy to instrument with `sharpfuzz
